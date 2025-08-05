@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="max-w-4xl mx-auto mt-8">
+  <h1 class="text-2xl font-bold mb-4">Applicants for "{{ job.title }}"</h1>
+
+  {% if applications %}
+    <ul class="space-y-4">
+      {% for application in applications %}
+  <div class="border rounded p-4 mb-4">
+    <h3 class="font-semibold">{{ application.applicant.first_name }} {{ application.applicant.last_name }}</h3>
+    <p><strong>Cover Letter (Text):</strong> {{ application.cover_letter }}</p>
+
+    {% if application.cv %}
+      <p><a href="{{ application.cv.url }}" class="text-blue-500 underline" target="_blank">Download CV</a></p>
+    {% endif %}
+
+    {% if application.cover_letter_file %}
+      <p><a href="{{ application.cover_letter_file.url }}" class="text-blue-500 underline" target="_blank">Download Cover Letter</a></p>
+    {% endif %}
+  </div>
+{% endfor %}
+<p>Status: <strong>{{ application.get_status_display }}</strong></p>
+
+<div class="space-x-2 mt-2">
+  <a href="{% url 'update_application_status' application.id 'shortlisted' %}" class="bg-green-600 text-white px-3 py-1 rounded text-sm">Shortlist</a>
+  <a href="{% url 'update_application_status' application.id 'rejected' %}" class="bg-red-600 text-white px-3 py-1 rounded text-sm">Reject</a>
+</div>
+
+
+{% endblock %}

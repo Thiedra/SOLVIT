@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SeaJob - {% block title %}{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    {% if request.user.is_staff %}
+    <nav class="bg-gray-900 p-4 flex justify-between items-center">
+        <div class="flex space-x-6">
+            <a href="{% url 'admin_job_list' %}" class="text-white hover:text-blue-300 transition">
+                <i class="fas fa-briefcase mr-2"></i>Manage Jobs
+            </a>
+            <a href="{% url 'admin_user_list' %}" class="text-white hover:text-blue-300 transition">
+                <i class="fas fa-users mr-2"></i>Manage Users
+            </a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-gray-300 text-sm">Logged in as {{ request.user.email }}</span>
+            <a href="{% url 'logout' %}" class="text-red-400 hover:text-red-300 transition">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </nav>
+    {% elif request.user.role == 'recruiter' %}
+    <nav class="bg-blue-800 p-4 flex justify-between items-center">
+        <div class="flex space-x-6">
+            <a href="{% url 'recruiter_dashboard' %}" class="text-white hover:text-blue-200 transition">
+                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+            </a>
+            <a href="{% url 'recruiter_jobs' %}" class="text-white hover:text-blue-200 transition">
+                <i class="fas fa-list mr-2"></i>My Jobs
+            </a>
+            <a href="{% url 'recruiter_applications' %}" class="text-white hover:text-blue-200 transition">
+                <i class="fas fa-file-alt mr-2"></i>Applications
+            </a>
+            <a href="{% url 'create_job' %}" class="text-white hover:text-blue-200 transition">
+                <i class="fas fa-plus mr-2"></i>Post Job
+            </a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-gray-100 text-sm">Welcome, {{ request.user.first_name }}</span>
+            <a href="{% url 'logout' %}" class="text-red-300 hover:text-red-200 transition">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </nav>
+    {% elif request.user.role == 'jobseeker' %}
+    <nav class="bg-green-800 p-4 flex justify-between items-center">
+        <div class="flex space-x-6">
+            <a href="{% url 'jobseeker_dashboard' %}" class="text-white hover:text-green-200 transition">
+                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+            </a>
+            <a href="{% url 'job_list' %}" class="text-white hover:text-green-200 transition">
+                <i class="fas fa-search mr-2"></i>Browse Jobs
+            </a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-gray-100 text-sm">Welcome, {{ request.user.first_name }}</span>
+            <a href="{% url 'logout' %}" class="text-red-300 hover:text-red-200 transition">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="flex-grow p-6">
+        {% include 'partials/messages.html' %}
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-4 text-center">
+        <div class="container mx-auto">
+            <p>&copy; {% now "Y" %} SeaJob. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Ignore .env file
+.env
+
+# Ignore virtual environment folder
+/env
+
+# Ignore Python requirements file (if you don't want to track it)
+requirements.txt
+
+# Ignore compiled Python cache in all app migrations folders
+*/migrations/__pycache__/
